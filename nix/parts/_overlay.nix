@@ -43,6 +43,9 @@
               doCheck = false;
             }) {};
       in {
+        # nix
+        pedantix = inputs.pedantix.packages.${system}.default;
+
         # lua
         emmylua_ls = mkEmmylua "emmylua_ls";
         emmylua_check = mkEmmylua "emmylua_check";

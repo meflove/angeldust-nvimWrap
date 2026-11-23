@@ -22,6 +22,7 @@
         pedantix-config = pkgs.writers.writeTOML "pedantix.toml" {
           preset = "nixos-module";
           formatter = "alejandra";
+          on-parse-error = "skip";
 
           args = {
             sort = true;
