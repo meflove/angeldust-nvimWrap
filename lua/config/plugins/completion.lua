@@ -1,20 +1,4 @@
-local load_w_after = function(name)
-  vim.cmd.packadd(name)
-  vim.cmd.packadd(name .. "/after")
-end
-
 return {
-  {
-    "cmp-cmdline",
-    auto_enable = true,
-    on_plugin = { "blink.cmp" },
-    load = load_w_after
-  },
-  {
-    "blink.compat",
-    auto_enable = true,
-    dep_of = { "cmp-cmdline" }
-  },
   {
     "luasnip",
     auto_enable = true,
@@ -90,17 +74,7 @@ return {
             menu = {
               auto_show = true
             }
-          },
-          sources = function()
-            local type = vim.fn.getcmdtype()
-            if type == "/" or type == "?" then
-              return { "buffer" }
-            end
-            if type == ":" or type == "@" then
-              return { "cmdline", "cmp_cmdline" }
-            end
-            return {}
-          end
+          }
         },
         signature = {
           enabled = true,
@@ -167,12 +141,6 @@ return {
               module = "lazydev.integrations.blink",
               -- make lazydev completions top priority (see `:h blink.cmp`)
               score_offset = 100
-            },
-            cmp_cmdline = {
-              name = "cmp_cmdline",
-              module = "blink.compat.source",
-              score_offset = -100,
-              opts = { cmp_name = "cmdline" }
             }
           }
         }

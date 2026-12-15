@@ -71,5 +71,37 @@
       url = "git+https://git.sr.ht/~chinmay/clangd_extensions.nvim";
       flake = false;
     };
+
+    plugins-luasnip = {
+      url = "github:L3MON4D3/LuaSnip";
+      flake = false;
+    };
+    plugins-gitsigns-nvim = {
+      url = "github:lewis6991/gitsigns.nvim";
+      flake = false;
+    };
+    plugins-lazydev-nvim = {
+      url = "github:folke/lazydev.nvim";
+      flake = false;
+    };
+    plugins-nvim-treesitter-textobjects = {
+      url = "github:nvim-treesitter/nvim-treesitter-textobjects";
+      flake = false;
+    };
+    plugins-grug-far-nvim = {
+      url = "github:MagicDuck/grug-far.nvim";
+      flake = false;
+    };
+    plugins-typst-preview-nvim = {
+      url = "github:chomosuke/typst-preview.nvim";
+      flake = false;
+    };
+
+    blink-cmp = {
+      url = "github:Saghen/blink.cmp";
+    };
+    blink-lib = {
+      url = "github:Saghen/blink.lib";
+    };
   };
 }

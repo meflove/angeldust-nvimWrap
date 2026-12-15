@@ -22,6 +22,49 @@
         "type": "github"
       }
     },
+    "blink-cmp": {
+      "inputs": {
+        "blink-lib": [
+          "blink-lib"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797936611,
+        "narHash": "sha256-dgeeeDuXPHHpDy46YvZ/eCHuekHmWZsOr9YDlTdTQiY=",
+        "owner": "Saghen",
+        "repo": "blink.cmp",
+        "rev": "450825b13c2a0053ce045c7401593e55343aa8db",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Saghen",
+        "repo": "blink.cmp",
+        "type": "github"
+      }
+    },
+    "blink-lib": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796321983,
+        "narHash": "sha256-9gMKa2e3gI6wWfK9kJdyaGbFY5cd+VO6M0u7EBMVfDg=",
+        "owner": "Saghen",
+        "repo": "blink.lib",
+        "rev": "e53ebc7dbb1794c97788c85c7c6100c0403ff586",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Saghen",
+        "repo": "blink.lib",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1793669695,
@@ -582,6 +625,38 @@
         "type": "github"
       }
     },
+    "plugins-gitsigns-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797329879,
+        "narHash": "sha256-Og9AryGxxU4qme6VAeNxO7HjqSeMLS0V6WF4UA8CrnI=",
+        "owner": "lewis6991",
+        "repo": "gitsigns.nvim",
+        "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lewis6991",
+        "repo": "gitsigns.nvim",
+        "type": "github"
+      }
+    },
+    "plugins-grug-far-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798072353,
+        "narHash": "sha256-MMXxwDks8fMSz+pw6+dCiJBBdGw4erlx/7vdSSh59cE=",
+        "owner": "MagicDuck",
+        "repo": "grug-far.nvim",
+        "rev": "2ae674a4e8decb5f5eee099d573fa551e8761f6b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MagicDuck",
+        "repo": "grug-far.nvim",
+        "type": "github"
+      }
+    },
     "plugins-job": {
       "flake": false,
       "locked": {
@@ -611,6 +686,38 @@
       "original": {
         "owner": "mistweaverco",
         "repo": "kikao.nvim",
+        "type": "github"
+      }
+    },
+    "plugins-lazydev-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798021514,
+        "narHash": "sha256-QjcIQxkAOotMKaTS2fOG8P5V+XPYaFx/uG5bER79CTI=",
+        "owner": "folke",
+        "repo": "lazydev.nvim",
+        "rev": "0583847fc59842925555f133113fe920dbce07c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "folke",
+        "repo": "lazydev.nvim",
+        "type": "github"
+      }
+    },
+    "plugins-luasnip": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796853485,
+        "narHash": "sha256-j4Y8VweQeHlj4XvnR5gcbYkJDD6kE4CvPQbb82gFegM=",
+        "owner": "L3MON4D3",
+        "repo": "LuaSnip",
+        "rev": "8f449f085441b134cc7c14f7b4cb55b881f6871a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "L3MON4D3",
+        "repo": "LuaSnip",
         "type": "github"
       }
     },
@@ -662,6 +769,22 @@
         "type": "github"
       }
     },
+    "plugins-nvim-treesitter-textobjects": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797933239,
+        "narHash": "sha256-r/v391J0AJM+YC18pepI7bM2OBq3PaKSaMb8onXaR8o=",
+        "owner": "nvim-treesitter",
+        "repo": "nvim-treesitter-textobjects",
+        "rev": "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nvim-treesitter",
+        "repo": "nvim-treesitter-textobjects",
+        "type": "github"
+      }
+    },
     "plugins-rooter": {
       "flake": false,
       "locked": {
@@ -694,9 +817,27 @@
         "type": "github"
       }
     },
+    "plugins-typst-preview-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794680304,
+        "narHash": "sha256-lHiUXKHmQYZeL9UwYSCv9diUsM0r9jLGCzhbdVXbuT8=",
+        "owner": "chomosuke",
+        "repo": "typst-preview.nvim",
+        "rev": "b231e0e318378782b210ab57aaf7d81d3b0eea12",
+        "type": "github"
+      },
+      "original": {
+        "owner": "chomosuke",
+        "repo": "typst-preview.nvim",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "bacon-ls": "bacon-ls",
+        "blink-cmp": "blink-cmp",
+        "blink-lib": "blink-lib",
         "emmylua-ls": "emmylua-ls",
         "fenix": "fenix",
         "flake-file": "flake-file",
@@ -714,13 +855,19 @@
         "plugins-ctags": "plugins-ctags",
         "plugins-deltaview": "plugins-deltaview",
         "plugins-flash": "plugins-flash",
+        "plugins-gitsigns-nvim": "plugins-gitsigns-nvim",
+        "plugins-grug-far-nvim": "plugins-grug-far-nvim",
         "plugins-job": "plugins-job",
         "plugins-kikao": "plugins-kikao",
+        "plugins-lazydev-nvim": "plugins-lazydev-nvim",
+        "plugins-luasnip": "plugins-luasnip",
         "plugins-lze": "plugins-lze",
         "plugins-lzextras": "plugins-lzextras",
         "plugins-neural-open": "plugins-neural-open",
+        "plugins-nvim-treesitter-textobjects": "plugins-nvim-treesitter-textobjects",
         "plugins-rooter": "plugins-rooter",
         "plugins-tiny-inline-diagnostic": "plugins-tiny-inline-diagnostic",
+        "plugins-typst-preview-nvim": "plugins-typst-preview-nvim",
         "rustowl": "rustowl",
         "statix": "statix",
         "treefmt": "treefmt",

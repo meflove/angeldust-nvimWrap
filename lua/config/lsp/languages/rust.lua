@@ -188,14 +188,5 @@ return {
         end
       })
     end
-  },
-  {
-    "taplo",
-    lsp = {
-      filetypes = { "toml" },
-      settings = {
-        taplo = {}
-      }
-    }
   }
 }

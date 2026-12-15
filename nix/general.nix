@@ -76,78 +76,88 @@
         sqlite
       ];
 
-      data = with pkgs.vimPlugins;
-      with config.nvim-lib.neovimPlugins; [
-        # --- startup (always on rtp 'start') ---
-        {
-          data = plenary-nvim;
-          lazy = false;
-        }
-        {
-          data = mini-icons;
-          lazy = false;
-        }
-        {
-          data = nvim-web-devicons;
-          lazy = false;
-        }
-        {
-          data = which-key-nvim;
-          lazy = false;
-        }
-        # --- LSP core ---
-        nvim-lspconfig
+      data =
+        with pkgs.vimPlugins;
+        with config.nvim-lib.neovimPlugins; [
+          # --- startup (always on rtp 'start') ---
+          {
+            data = plenary-nvim;
+            lazy = false;
+          }
+          {
+            data = mini-icons;
+            lazy = false;
+          }
+          {
+            data = nvim-web-devicons;
+            lazy = false;
+          }
+          {
+            data = which-key-nvim;
+            lazy = false;
+          }
+          # blink.cmp v2 requires blink.lib on the runtimepath.
+          {
+            data = blink-lib;
+            lazy = false;
+          }
+          # --- LSP core ---
+          nvim-lspconfig
 
-        # --- format and lint ---
-        conform-nvim
-        nvim-lint
+          # --- format and lint ---
+          conform-nvim
+          nvim-lint
 
-        # --- completion ---
-        luasnip
-        cmp-cmdline
-        blink-compat
-        colorful-menu-nvim
-        blink-cmp
+          # --- completion ---
+          config.nvim-lib.neovimPlugins.luasnip
+          colorful-menu-nvim
+          blink-cmp
 
-        # --- editor ---
-        ts-comments-nvim
-        flash
-        nvim-hlslens
-        hover-nvim
+          # --- editor ---
+          ts-comments-nvim
+          flash
+          nvim-hlslens
+          hover-nvim
 
-        # --- git ---
-        gitsigns-nvim
+          # --- git ---
+          {
+            pname = "gitsigns.nvim";
+            data = config.nvim-lib.neovimPlugins.gitsigns-nvim;
+          }
 
-        # --- treesitter ---
-        nvim-treesitter.withAllGrammars
-        nvim-treesitter-context
-        nvim-treesitter-textobjects
+          # --- treesitter ---
+          nvim-treesitter.withAllGrammars
+          nvim-treesitter-context
+          config.nvim-lib.neovimPlugins.nvim-treesitter-textobjects
 
-        # --- ui ---
-        lualine-nvim
-        indent-blankline-nvim
-        rainbow-delimiters-nvim
-        snacks-nvim
-        marks-nvim
-        todo-comments-nvim
-        trouble-nvim
-        neural-open
-        # FIXME: 404 error
-        # triforce
-        # nvzone-volt
-        tiny-cmdline-nvim
+          # --- ui ---
+          lualine-nvim
+          indent-blankline-nvim
+          rainbow-delimiters-nvim
+          snacks-nvim
+          marks-nvim
+          todo-comments-nvim
+          trouble-nvim
+          neural-open
+          # FIXME: 404 error
+          # triforce
+          # nvzone-volt
+          tiny-cmdline-nvim
 
-        # --- utilities ---
-        tiny-inline-diagnostic
-        bafa
-        kikao
-        deltaview
-        ctags
-        rooter
-        job
-        grug-far-nvim
-        nvim-autopairs
-      ];
+          # --- utilities ---
+          tiny-inline-diagnostic
+          bafa
+          kikao
+          deltaview
+          ctags
+          rooter
+          job
+          {
+            pname = "grug-far.nvim";
+            data = config.nvim-lib.neovimPlugins.grug-far-nvim;
+          }
+          nvim-autopairs
+        ];
     };
   };
 }

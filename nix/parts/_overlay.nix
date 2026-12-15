@@ -8,6 +8,8 @@
   overlays = [
     inputs.fenix.overlays.default
     inputs.rustowl.overlays.default
+    inputs.blink-lib.overlays.default
+    inputs.blink-cmp.overlays.default
     (import "${inputs.statix}/overlay.nix")
     (
       _final: prev: let
@@ -66,6 +68,17 @@
 
         # kdl
         kdl-lsp = self.legacyPackages.${system}.deps.kdl-lsp;
+
+        # blink
+        vimPlugins = prev.vimPlugins.extend (_: _: {
+          # The upstream flake's fileset only includes lua/ and doc/, so plugin/
+          # (default LSP capabilities + :BlinkCmp command) has to be added back.
+          blink-cmp = prev.vimPlugins.blink-cmp.overrideAttrs (_: {
+            postInstall = ''
+              cp -r ${inputs.blink-cmp}/plugin $out/plugin
+            '';
+          });
+        });
 
         # nixpkgs-master channel (kept for ad-hoc use)
         master = import inputs.nixpkgs-master (branchConfig system);

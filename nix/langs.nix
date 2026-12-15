@@ -18,40 +18,42 @@
           # lua
           ''function(type, path) return [[import ${./nixd.nix} "${pkgs.stdenv.hostPlatform.system}" "]] .. type .. [[" ]] .. (path or "./.") end'';
       };
-      runtimePkgs = with pkgs; let
-        pedantix-config = pkgs.writers.writeTOML "pedantix.toml" {
-          preset = "nixos-module";
-          formatter = "alejandra";
-          on-parse-error = "skip";
+      runtimePkgs =
+        with pkgs;
+        let
+          pedantix-config = pkgs.writers.writeTOML "pedantix.toml" {
+            preset = "nixos-module";
+            formatter = "alejandra";
+            on-parse-error = "skip";
 
-          args = {
-            sort = true;
+            args = {
+              sort = true;
+            };
+            attrs = {
+              sort = false;
+            };
+            inherits = {
+              sort = false;
+            };
+            lets = {
+              sort = false;
+            };
           };
-          attrs = {
-            sort = false;
-          };
-          inherits = {
-            sort = false;
-          };
-          lets = {
-            sort = false;
-          };
-        };
-        pedantix-with-config =
-          pkgs.writeShellScriptBin "pedantix"
-          # bash
-          ''
-            exec ${lib.getExe pkgs.pedantix} \
-              --config=${pedantix-config} \
-              "$@"
-          '';
-      in [
-        nixd
-        nil
-        alejandra
-        statix
-        pedantix-with-config
-      ];
+          pedantix-with-config =
+            pkgs.writeShellScriptBin "pedantix"
+            # bash
+            ''
+              exec ${lib.getExe pkgs.pedantix} \
+                --config=${pedantix-config} \
+                "$@"
+            '';
+        in [
+          nixd
+          nil
+          alejandra
+          statix
+          pedantix-with-config
+        ];
       data = [];
     };
 
@@ -64,7 +66,12 @@
         emmylua_ls
         emmylua_formatter
       ];
-      data = with pkgs.vimPlugins; [lazydev-nvim];
+      data = [
+        {
+          pname = "lazydev.nvim";
+          data = config.nvim-lib.neovimPlugins.lazydev-nvim;
+        }
+      ];
     };
 
     python = {
@@ -106,8 +113,11 @@
         tinymist
         curl
       ];
-      data = with pkgs.vimPlugins; [
-        typst-preview-nvim
+      data = [
+        {
+          pname = "typst-preview.nvim";
+          data = config.nvim-lib.neovimPlugins.typst-preview-nvim;
+        }
       ];
     };
 
@@ -118,7 +128,6 @@
         graphviz
         fenix
         bacon-ls
-        taplo
         rustowl
       ];
       data = with pkgs.vimPlugins; [
@@ -148,6 +157,21 @@
         python3Packages.json-repair
       ];
       data = with pkgs.vimPlugins; [SchemaStore-nvim];
+    };
+
+    toml = {
+      lazy = true;
+      # TOML-only tooling is pulled in automatically by languages that edit
+      # TOML files (Cargo.toml, pyproject.toml, ...). Explicit
+      # config.specs.toml.enable still overrides this default.
+      enable = lib.mkDefault (
+        lib.any (name: config.specs.${name}.enable) [
+          "rust"
+          "python"
+        ]
+      );
+      runtimePkgs = with pkgs; [tombi];
+      data = [];
     };
 
     kdl = {

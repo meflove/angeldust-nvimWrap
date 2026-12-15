@@ -123,7 +123,7 @@ home.sessionVariables.EDITOR = lib.getExe config.wrappers.neovim.wrapper;
 │   ├── format.lua         # conform.nvim
 │   ├── nvim-lint.lua      # nvim-lint
 │   ├── lsp/               # core + on_attach + per-language specs
-│   │   └── languages/     # bash, cpp, json, lua, md, nix, nulang, python, rust, ts, typst, yaml
+│   │   └── languages/     # bash, cpp, json, kdl, lua, md, nix, nulang, python, rust, toml, ts, typst, yaml
 │   ├── plugins/           # lze specs by concern: ui, editor, git, completion, …
 │   ├── snippets/          # LuaSnip snippets (lua, nix, python)
 │   └── utils/             # lze handlers: auto_enable, which-key, lsp ft fallback
@@ -162,6 +162,10 @@ config.specs.rust.enable = false;
 # ↑ drops the rust plugins AND rust-analyzer / bacon / fenix from PATH
 ```
 
+`toml` is pulled in automatically (default `enable`) when `rust` or `python`
+is enabled, since both edit TOML files (`Cargo.toml`, `pyproject.toml`).
+`config.specs.toml.enable = false` still overrides it explicitly.
+
 ### Add a plugin straight from its repo
 
 ```nix
@@ -198,7 +202,7 @@ general.data = [ config.nvim-lib.neovimPlugins.myplugin ];
 | Nix           | nixd, nil                                  | alejandra, pedantix        | statix             | —                                       |
 | Python        | ty, ruff                                   | ruff (format + imports)    | —                  | —                                       |
 | Rust          | rust-analyzer (nightly), bacon-ls, RustOwl | rustfmt (LSP fallback)     | clippy (via bacon) | rustaceanvim, crates.nvim, rustowl-nvim |
-| TOML          | taplo                                      | —                          | —                  | crates.nvim                             |
+| TOML          | tombi                                      | —                          | —                  | —                                       |
 | TypeScript/JS | typescript-language-server                 | prettierd                  | eslint_d           | typescript-tools.nvim                   |
 | JSON          | vscode-json-languageserver                 | fixjson, json_repair       | jsonlint           | SchemaStore.nvim                        |
 | KDL           | kdl-lsp                                    | kdlfmt                     | —                  | —                                       |
